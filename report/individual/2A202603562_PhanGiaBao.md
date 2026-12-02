@@ -4,7 +4,7 @@
 
 - Họ và tên: Phan Gia Bảo
 - MSSV: 2A202603562
-- Link repo và commit code đã chạy: https://github.com/pgb4work-ai-vinuni/K5-L3A-Track3-Day18-PhanGiaBao-2A202603562-MemorySystems4Agent — commit: [điền hash sau khi commit bài nộp]
+- Link repo và commit code đã chạy: https://github.com/pgb4work-ai-vinuni/K5-L3A-Track3-Day18-PhanGiaBao-2A202603562-MemorySystems4Agent — commit: 30dab2b
 - Môi trường chạy log trong `lab/results/`: Linux, Python 3.10.12, dependency từ `lab/config/requirements.txt` (pytest 8.4.2, python-dotenv 1.0.1, tabulate 0.9.0). Đã chạy đối chứng trên Windows / PowerShell / Python 3.12.5 trong `.venv` của repo: kết quả test và hai bảng benchmark giống hệt từng số.
 - Lệnh (PowerShell, từ root repo):
 
