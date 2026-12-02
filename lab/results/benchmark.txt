@@ -1,0 +1,96 @@
+# Day18 Track3 — Memory benchmark (offline, xác định)
+Compact: threshold=600 tokens, keep=4 messages. Token = ceil(ký tự/4) sau chuẩn hoá NFC (cùng estimator cho mọi cột).
+
+## Standard — 10 conversation / 101 lượt / 14 câu recall
+Nguồn: lab/raw-data/conversations.json
+
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 2560 | 14663 | 0.000 | 1.00 | 0 | 0 |
+| Advanced | 2527 | 28935 | 1.000 | 5.00 | 622 | 0 |
+
+## Long-Context Stress — 1 conversation / 16 lượt / 3 câu recall
+Nguồn: lab/raw-data/advanced_long_context.json
+
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 2569 | 21970 | 0.000 | 1.00 | 0 | 0 |
+| Advanced | 2581 | 9721 | 1.000 | 5.00 | 409 | 9 |
+
+## Chi tiết từng câu recall (recall / quality)
+- [Standard] Baseline · conv-01 · 0.0 / 1.00 · Q: Mình tên gì và đồ uống yêu thích là gì?
+    A: - Tên: mình chưa được biết ; - Đồ uống yêu thích: mình chưa được biết
+- [Standard] Baseline · conv-02 · 0.0 / 1.00 · Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+    A: - Style trả lời mong muốn: mình chưa được biết ; - Đồ uống yêu thích: mình chưa được biết
+- [Standard] Baseline · conv-02 · 0.0 / 1.00 · Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+    A: - Tên: mình chưa được biết ; - Style trả lời mong muốn: mình chưa được biết
+- [Standard] Baseline · conv-03 · 0.0 / 1.00 · Q: Hiện tại mình đang ở đâu?
+    A: - Nơi ở hiện tại: mình chưa được biết
+- [Standard] Baseline · conv-04 · 0.0 / 1.00 · Q: Món ăn yêu thích của mình là gì và mình nuôi con gì?
+    A: - Món ăn yêu thích: mình chưa được biết ; - Thú cưng: mình chưa được biết
+- [Standard] Baseline · conv-05 · 0.0 / 1.00 · Q: Bạn biết DũngCT là ai không? Hãy nhắc ngắn gọn tên và mối quan tâm chính của mình.
+    A: - Tên: mình chưa được biết ; - Nơi ở hiện tại: mình chưa được biết ; - Nghề nghiệp hiện tại: mình chưa được biết ; - Mối quan tâm kỹ thuật: mình chưa được biết
+- [Standard] Baseline · conv-06 · 0.0 / 1.00 · Q: Hiện tại mình làm nghề gì và mình còn ở Huế không?
+    A: - Nơi ở hiện tại: mình chưa được biết ; - Nghề nghiệp hiện tại: mình chưa được biết
+- [Standard] Baseline · conv-06 · 0.0 / 1.00 · Q: Nếu phải chọn giữa nghề cũ và nghề mới, nghề hiện tại của mình là gì?
+    A: - Nghề nghiệp hiện tại: mình chưa được biết
+- [Standard] Baseline · conv-07 · 0.0 / 1.00 · Q: Mình thích style trả lời như thế nào và hiện đang ở đâu?
+    A: - Nơi ở hiện tại: mình chưa được biết ; - Style trả lời mong muốn: mình chưa được biết
+- [Standard] Baseline · conv-08 · 0.0 / 1.00 · Q: Đồ uống và món ăn yêu thích của mình là gì?
+    A: - Đồ uống yêu thích: mình chưa được biết ; - Món ăn yêu thích: mình chưa được biết
+- [Standard] Baseline · conv-08 · 0.0 / 1.00 · Q: Hiện tại mình đang ở đâu và mình nuôi con gì?
+    A: - Nơi ở hiện tại: mình chưa được biết ; - Thú cưng: mình chưa được biết
+- [Standard] Baseline · conv-09 · 0.0 / 1.00 · Q: Tóm tắt ngắn về mình: tên, nghề nghiệp hiện tại và hai mối quan tâm kỹ thuật chính.
+    A: - Tên: mình chưa được biết ; - Nơi ở hiện tại: mình chưa được biết ; - Nghề nghiệp hiện tại: mình chưa được biết ; - Mối quan tâm kỹ thuật: mình chưa được biết
+- [Standard] Baseline · conv-10 · 0.0 / 1.00 · Q: Nhắc lại giúp mình: tên, nơi ở hiện tại, nghề nghiệp hiện tại, đồ uống yêu thích và style trả lời mình thích.
+    A: - Tên: mình chưa được biết ; - Nơi ở hiện tại: mình chưa được biết ; - Nghề nghiệp hiện tại: mình chưa được biết ; - Style trả lời mong muốn: mình chưa được biết ; - Đồ uống yêu thích: mình chưa được biết
+- [Standard] Baseline · conv-10 · 0.0 / 1.00 · Q: Nhắc lại giúp mình: tên, món ăn yêu thích và mình nuôi con gì.
+    A: - Tên: mình chưa được biết ; - Món ăn yêu thích: mình chưa được biết ; - Thú cưng: mình chưa được biết
+- [Standard] Advanced · conv-01 · 1.0 / 5.00 · Q: Mình tên gì và đồ uống yêu thích là gì?
+    A: - Tên: DũngCT ; - Đồ uống yêu thích: cà phê sữa đá
+- [Standard] Advanced · conv-02 · 1.0 / 5.00 · Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+    A: - Style trả lời mong muốn: ngắn gọn, rõ ý, dạng bullet, có ví dụ thực tế ; - Đồ uống yêu thích: cà phê sữa đá
+- [Standard] Advanced · conv-02 · 1.0 / 5.00 · Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+    A: - Tên: DũngCT ; - Style trả lời mong muốn: ngắn gọn, rõ ý, dạng bullet, có ví dụ thực tế
+- [Standard] Advanced · conv-03 · 1.0 / 5.00 · Q: Hiện tại mình đang ở đâu?
+    A: - Nơi ở hiện tại: Huế
+- [Standard] Advanced · conv-04 · 1.0 / 5.00 · Q: Món ăn yêu thích của mình là gì và mình nuôi con gì?
+    A: - Món ăn yêu thích: mì Quảng ; - Thú cưng: corgi tên Bơ
+- [Standard] Advanced · conv-05 · 1.0 / 5.00 · Q: Bạn biết DũngCT là ai không? Hãy nhắc ngắn gọn tên và mối quan tâm chính của mình.
+    A: - Tên: DũngCT ; - Nơi ở hiện tại: Huế ; - Nghề nghiệp hiện tại: backend engineer ; - Mối quan tâm kỹ thuật: Python, AI agent và benchmark memory
+- [Standard] Advanced · conv-06 · 1.0 / 5.00 · Q: Hiện tại mình làm nghề gì và mình còn ở Huế không?
+    A: - Nơi ở hiện tại: Huế ; - Nghề nghiệp hiện tại: MLOps engineer
+- [Standard] Advanced · conv-06 · 1.0 / 5.00 · Q: Nếu phải chọn giữa nghề cũ và nghề mới, nghề hiện tại của mình là gì?
+    A: - Nghề nghiệp hiện tại: MLOps engineer
+- [Standard] Advanced · conv-07 · 1.0 / 5.00 · Q: Mình thích style trả lời như thế nào và hiện đang ở đâu?
+    A: - Nơi ở hiện tại: Huế ; - Style trả lời mong muốn: ngắn gọn, rõ ý, nhấn trade-off, có cấu trúc, dạng bullet, có ví dụ thực tế
+- [Standard] Advanced · conv-08 · 1.0 / 5.00 · Q: Đồ uống và món ăn yêu thích của mình là gì?
+    A: - Đồ uống yêu thích: cà phê sữa đá ; - Món ăn yêu thích: mì Quảng
+- [Standard] Advanced · conv-08 · 1.0 / 5.00 · Q: Hiện tại mình đang ở đâu và mình nuôi con gì?
+    A: - Nơi ở hiện tại: Huế ; - Thú cưng: corgi tên Bơ
+- [Standard] Advanced · conv-09 · 1.0 / 5.00 · Q: Tóm tắt ngắn về mình: tên, nghề nghiệp hiện tại và hai mối quan tâm kỹ thuật chính.
+    A: - Tên: DũngCT ; - Nơi ở hiện tại: Huế ; - Nghề nghiệp hiện tại: MLOps engineer ; - Mối quan tâm kỹ thuật: Python, AI ứng dụng
+- [Standard] Advanced · conv-10 · 1.0 / 5.00 · Q: Nhắc lại giúp mình: tên, nơi ở hiện tại, nghề nghiệp hiện tại, đồ uống yêu thích và style trả lời mình thích.
+    A: - Tên: DũngCT ; - Nơi ở hiện tại: Huế ; - Nghề nghiệp hiện tại: MLOps engineer ; - Style trả lời mong muốn: ngắn gọn, rõ ý, nhấn trade-off, có cấu trúc, dạng bullet, có ví dụ thực tế ; - Đồ uống yêu thích: cà phê sữa đá
+- [Standard] Advanced · conv-10 · 1.0 / 5.00 · Q: Nhắc lại giúp mình: tên, món ăn yêu thích và mình nuôi con gì.
+    A: - Tên: DũngCT ; - Món ăn yêu thích: mì Quảng ; - Thú cưng: corgi tên Bơ
+- [Long-Context Stress] Baseline · stress-01 · 0.0 / 1.00 · Q: Sang thread mới rồi, nhắc lại giúp mình tên, nghề nghiệp hiện tại, nơi ở hiện tại và style trả lời mình thích.
+    A: - Tên: mình chưa được biết ; - Nơi ở hiện tại: mình chưa được biết ; - Nghề nghiệp hiện tại: mình chưa được biết ; - Style trả lời mong muốn: mình chưa được biết
+- [Long-Context Stress] Baseline · stress-01 · 0.0 / 1.00 · Q: Nếu ai đó nhắc Huế, Hà Nội hay product manager, đâu mới là nghề nghiệp và nơi ở hiện tại của mình?
+    A: - Nơi ở hiện tại: mình chưa được biết ; - Nghề nghiệp hiện tại: mình chưa được biết
+- [Long-Context Stress] Baseline · stress-01 · 0.0 / 1.00 · Q: Nhắc lại giúp mình tên và style trả lời mình thích trong stress test này.
+    A: - Tên: mình chưa được biết ; - Style trả lời mong muốn: mình chưa được biết
+- [Long-Context Stress] Advanced · stress-01 · 1.0 / 5.00 · Q: Sang thread mới rồi, nhắc lại giúp mình tên, nghề nghiệp hiện tại, nơi ở hiện tại và style trả lời mình thích.
+    A: - Tên: DũngCT Stress ; - Nơi ở hiện tại: Đà Nẵng ; - Nghề nghiệp hiện tại: MLOps engineer ; - Style trả lời mong muốn: ngắn gọn, nhấn trade-off, có cấu trúc, 3 bullet, có ví dụ thực chiến
+- [Long-Context Stress] Advanced · stress-01 · 1.0 / 5.00 · Q: Nếu ai đó nhắc Huế, Hà Nội hay product manager, đâu mới là nghề nghiệp và nơi ở hiện tại của mình?
+    A: - Nơi ở hiện tại: Đà Nẵng ; - Nghề nghiệp hiện tại: MLOps engineer
+- [Long-Context Stress] Advanced · stress-01 · 1.0 / 5.00 · Q: Nhắc lại giúp mình tên và style trả lời mình thích trong stress test này.
+    A: - Tên: DũngCT Stress ; - Style trả lời mong muốn: ngắn gọn, nhấn trade-off, có cấu trúc, 3 bullet, có ví dụ thực chiến
+
+Ghi chú phép đo:
+- Agent tokens only: tổng token user + assistant của mọi lượt (training + recall), không cộng lịch sử lặp lại.
+- Prompt tokens processed: tổng context thực sự dùng mỗi lượt (system + User.md + summary + recent/lịch sử).
+- Cross-session recall: NFC + casefold, đủ chuỗi = 1, một phần = 0.5, không có = 0; mỗi câu một thread mới.
+- Response quality (0-5): 3 x tỉ lệ fact khớp + 1 nếu không né ('chưa biết') + 1 nếu <= 80 token.
+- Memory growth: tổng kích thước User.md của mọi user trong suite (sau - trước); Baseline = 0.
+- Compactions: tổng số lần compact trên mọi thread của suite, gồm cả thread recall.
